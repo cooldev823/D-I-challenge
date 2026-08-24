@@ -1,0 +1,27 @@
+// ---------------------------------------------
+// Brand palette — purple is the dominant color
+// ---------------------------------------------
+$primary-purple: #7b3fc6;
+$deep-purple: #6c3b9e;
+$dark-purple: #24143d;
+$light-purple: #ede3f7;
+$white: #ffffff;
+$soft-pink: #f3b5d8;
+$gold: #f4c95d;
+$success: #62b78a;
+$error: #e15a6b;
+$dark-navy: #17152b;
+
+// Typography
+$font-main: 'Outfit', 'Segoe UI', 'Trebuchet MS', sans-serif;
+
+// Radii & shadows
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$shadow-soft: 0 12px 40px rgba(11, 7, 25, 0.45);
+$glow-purple: 0 0 32px rgba(123, 63, 198, 0.45);
+
+// Breakpoints
+$bp-tablet: 992px;
+$bp-mobile: 640px;

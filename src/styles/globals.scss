@@ -1,0 +1,114 @@
+@use './variables' as *;
+
+:root {
+  --primary-purple: #{$primary-purple};
+  --deep-purple: #{$deep-purple};
+  --dark-purple: #{$dark-purple};
+  --light-purple: #{$light-purple};
+  --soft-pink: #{$soft-pink};
+  --gold: #{$gold};
+  --success: #{$success};
+  --error: #{$error};
+  --dark-navy: #{$dark-navy};
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: $font-main;
+  background: $dark-navy;
+  color: $white;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+}
+
+// Visible keyboard focus everywhere
+:focus-visible {
+  outline: 3px solid $gold;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+// ---------------------------------------------
+// Shared buttons
+// ---------------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+
+  &--primary {
+    background: linear-gradient(135deg, $primary-purple, $deep-purple);
+    color: $white;
+    box-shadow:
+      0 10px 26px rgba(123, 63, 198, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 16px 34px rgba(123, 63, 198, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    &:active {
+      transform: translateY(0) scale(0.96);
+      box-shadow: 0 6px 16px rgba(123, 63, 198, 0.4);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $light-purple;
+    border: 2px solid rgba(237, 227, 247, 0.35);
+
+    &:hover {
+      border-color: $light-purple;
+      background: rgba(237, 227, 247, 0.08);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

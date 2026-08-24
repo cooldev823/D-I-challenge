@@ -1,0 +1,16 @@
+@use '../styles/variables' as *;
+
+.app {
+  min-height: 100vh;
+}
+
+.app__loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $light-purple;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(170deg, $dark-purple, $dark-navy 65%);
+}

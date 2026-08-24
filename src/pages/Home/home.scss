@@ -1,0 +1,241 @@
+@use 'sass:math';
+@use '../../styles/variables' as *;
+
+.home {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background:
+    radial-gradient(1100px 620px at 18% -8%, rgba(123, 63, 198, 0.5), transparent 60%),
+    radial-gradient(900px 560px at 100% 110%, rgba(108, 59, 158, 0.45), transparent 55%),
+    linear-gradient(160deg, $dark-purple, $dark-navy 70%);
+  overflow: hidden;
+
+  // ---------- decorative layer ----------
+  &__decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: float 7s ease-in-out infinite;
+
+    &--1 {
+      width: 300px;
+      height: 300px;
+      top: -80px;
+      right: -60px;
+      background: radial-gradient(circle at 30% 30%, rgba(243, 181, 216, 0.28), transparent 70%);
+    }
+
+    &--2 {
+      width: 380px;
+      height: 380px;
+      bottom: -140px;
+      left: -100px;
+      background: radial-gradient(circle at 60% 40%, rgba(123, 63, 198, 0.38), transparent 70%);
+      animation-delay: -2.5s;
+    }
+
+    &--3 {
+      width: 140px;
+      height: 140px;
+      top: 22%;
+      left: 10%;
+      background: radial-gradient(circle at 40% 40%, rgba(244, 201, 93, 0.2), transparent 70%);
+      animation-delay: -4s;
+    }
+  }
+
+  &__ring {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 12%;
+    bottom: 16%;
+    border: 2px solid rgba(237, 227, 247, 0.14);
+    border-radius: 50%;
+    animation: float 9s ease-in-out infinite reverse;
+  }
+
+  &__spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $light-purple;
+    animation: twinkle 3s ease-in-out infinite;
+
+    @for $i from 1 through 10 {
+      &--#{$i} {
+        top: #{math.random(88) + 4}vh;
+        left: #{math.random(92) + 3}vw;
+        animation-delay: #{$i * -0.45}s;
+        animation-duration: #{2.2 + ($i % 4) * 0.6}s;
+      }
+    }
+  }
+
+  // ---------- content ----------
+  &__content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1100px;
+    width: 100%;
+    animation: fade-in-up 0.7s ease both;
+  }
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+
+  &__badge {
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 181, 216, 0.45);
+    color: $soft-pink;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    text-shadow: 0 8px 40px rgba(123, 63, 198, 0.55);
+
+    span {
+      display: block;
+      background: linear-gradient(90deg, $soft-pink, $gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+    color: $light-purple;
+    max-width: 30rem;
+    line-height: 1.55;
+  }
+
+  &__start {
+    font-size: 1.15rem;
+    padding: 1.15rem 3.2rem;
+    margin-top: 0.4rem;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+
+    li {
+      background: rgba(237, 227, 247, 0.07);
+      border: 1px solid rgba(237, 227, 247, 0.14);
+      border-radius: $radius-md;
+      padding: 0.8rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 108px;
+
+      strong {
+        font-size: 1.3rem;
+        color: $gold;
+      }
+
+      span {
+        font-size: 0.82rem;
+        color: $light-purple;
+      }
+    }
+  }
+
+  // ---------- how to play card ----------
+  &__howto {
+    background: rgba(36, 20, 61, 0.72);
+    border: 1px solid rgba(123, 63, 198, 0.45);
+    border-radius: $radius-lg;
+    padding: 2rem;
+    box-shadow: $shadow-soft;
+    backdrop-filter: blur(6px);
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      color: $soft-pink;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    ol {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+
+      li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 2.5rem;
+        color: $light-purple;
+        line-height: 1.5;
+        font-size: 0.98rem;
+
+        &::before {
+          content: counter(step);
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1.7rem;
+          height: 1.7rem;
+          border-radius: 50%;
+          background: $primary-purple;
+          color: $white;
+          font-weight: 700;
+          font-size: 0.85rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $bp-tablet) {
+  .home__content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 620px;
+  }
+
+  .home__hero {
+    align-items: center;
+    text-align: center;
+  }
+
+  .home__title span {
+    display: inline;
+  }
+}

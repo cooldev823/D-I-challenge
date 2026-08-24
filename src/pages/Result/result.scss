@@ -1,0 +1,163 @@
+@use '../../styles/variables' as *;
+
+.result {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background:
+    radial-gradient(1000px 600px at 50% -15%, rgba(123, 63, 198, 0.55), transparent 60%),
+    linear-gradient(165deg, $dark-purple, $dark-navy 70%);
+  overflow: hidden;
+
+  &__confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      top: -20px;
+      border-radius: 3px;
+      animation: confetti-fall linear infinite;
+    }
+  }
+
+  &__card {
+    position: relative;
+    width: min(560px, 100%);
+    background: rgba(36, 20, 61, 0.78);
+    border: 1px solid rgba(123, 63, 198, 0.5);
+    border-radius: $radius-lg;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: $shadow-soft, $glow-purple;
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+    animation: pop-in 0.55s ease both;
+  }
+
+  &__heading {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, $white, $soft-pink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  // ---------- circular progress ----------
+  &__ring {
+    position: relative;
+    width: 200px;
+    height: 200px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+  }
+
+  &__ring-track {
+    fill: none;
+    stroke: rgba(237, 227, 247, 0.12);
+    stroke-width: 14;
+  }
+
+  &__ring-fill {
+    fill: none;
+    stroke: $primary-purple;
+    stroke-width: 14;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 10px rgba(123, 63, 198, 0.8));
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.33, 1, 0.68, 1) 0.15s;
+  }
+
+  &__ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+
+    strong {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: $gold;
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: $light-purple;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+  }
+
+  &__score {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $white;
+
+    span {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: $light-purple;
+    }
+  }
+
+  &__stats {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__chip {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+
+    &--correct {
+      background: rgba(98, 183, 138, 0.16);
+      border: 1px solid rgba(98, 183, 138, 0.55);
+      color: #8fdcb2;
+    }
+
+    &--incorrect {
+      background: rgba(225, 90, 107, 0.14);
+      border: 1px solid rgba(225, 90, 107, 0.5);
+      color: #ff9daa;
+    }
+  }
+
+  &__message {
+    font-size: 1.1rem;
+    color: $light-purple;
+    line-height: 1.5;
+    max-width: 26rem;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.4rem;
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .result__card {
+    padding: 2.2rem 1.4rem;
+  }
+}

@@ -1,0 +1,13 @@
+@use '../../styles/variables' as *;
+
+.game-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(123, 63, 198, 0.35), transparent 60%),
+    linear-gradient(170deg, $dark-purple, $dark-navy 65%);
+  animation: fade-in-up 0.5s ease both;
+}

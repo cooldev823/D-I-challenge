@@ -1,0 +1,89 @@
+@use '../../../styles/variables' as *;
+
+.quiz-game {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  &__brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+
+    span {
+      color: $soft-pink;
+      font-weight: 600;
+    }
+  }
+
+  &__counter {
+    color: $light-purple;
+    font-size: 1rem;
+
+    strong {
+      color: $gold;
+      font-size: 1.15rem;
+    }
+  }
+
+  &__score {
+    background: rgba(123, 63, 198, 0.22);
+    border: 1px solid rgba(123, 63, 198, 0.55);
+    border-radius: 999px;
+    padding: 0.45rem 1.2rem;
+    color: $light-purple;
+    font-size: 0.95rem;
+
+    strong {
+      color: $gold;
+      font-size: 1.15rem;
+      margin-left: 0.35rem;
+    }
+  }
+}
+
+.progress-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(237, 227, 247, 0.12);
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, $primary-purple, $soft-pink);
+    box-shadow: 0 0 14px rgba(123, 63, 198, 0.7);
+    transition: width 0.45s ease;
+  }
+}
+
+.quiz-game__stage {
+  width: 100%;
+  aspect-ratio: 960 / 600;
+  max-height: calc(100vh - 170px);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  border: 1px solid rgba(123, 63, 198, 0.35);
+
+  canvas {
+    display: block;
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .quiz-header {
+    justify-content: center;
+    text-align: center;
+  }
+}
